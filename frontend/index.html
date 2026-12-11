@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cloud Workflow Manager</title>
+  <link rel="stylesheet" href="style.css?v=20261009-taskform">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body class="landing-page">
+  <div class="page-shell">
+    <header class="topbar">
+      <div class="brand-mark">
+        <span class="brand-icon">⚡</span>
+        <span>Cloud Workflow Manager</span>
+      </div>
+      <nav class="top-actions">
+        <a href="#features">Features</a>
+        <a href="dashboard.html">Dashboard</a>
+      </nav>
+    </header>
+
+    <main class="landing-content">
+      <section class="hero-panel">
+        <div class="hero-copy">
+          <span class="eyebrow">Adaptive cloud orchestration</span>
+          <h1>Intelligent Cloud Workflow Management</h1>
+          <p>
+            Auto-scaling, performance-aware routing, health monitoring, and containerized workflow execution
+            in one streamlined control plane.
+          </p>
+          <div class="hero-actions">
+            <button id="runWorkflow" class="primary-btn">Run Sample Workflow</button>
+            <a class="secondary-btn" href="dashboard.html">Open Monitoring Dashboard</a>
+          </div>
+        </div>
+
+        <div class="status-panel">
+          <div class="status-header">
+            <span class="pulse-dot"></span>
+            <strong>System Status</strong>
+          </div>
+          <ul>
+            <li><span>Mode</span><strong>Closed-loop</strong></li>
+            <li><span>Scaling</span><strong>Adaptive</strong></li>
+            <li><span>Load Balancing</span><strong>Weighted NGINX</strong></li>
+            <li><span>Health Checks</span><strong>Active</strong></li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="features" class="feature-grid">
+        <article class="feature-card">
+          <div class="feature-icon">📦</div>
+          <h3>Container orchestration</h3>
+          <p>Manage replicas dynamically based on workload pressure and SLA thresholds.</p>
+        </article>
+        <article class="feature-card">
+          <div class="feature-icon">📈</div>
+          <h3>Live metrics</h3>
+          <p>Track CPU, memory, request rate, latency, and breach rates in real time.</p>
+        </article>
+        <article class="feature-card">
+          <div class="feature-icon">🛡️</div>
+          <h3>Graceful protection</h3>
+          <p>Cooldown logic and unhealthy container isolation reduce noisy scaling cycles.</p>
+        </article>
+        <article class="feature-card">
+          <div class="feature-icon">⚙️</div>
+          <h3>Workflow execution</h3>
+          <p>Submit tasks, monitor execution, and inspect results with a clean control console.</p>
+        </article>
+      </section>
+
+      <section class="demo-card">
+        <div class="demo-header">
+          <h2>Submit a Cloud Task</h2>
+          <span class="demo-tag">Task scheduler</span>
+        </div>
+        <p>Describe the task and current capacity. The scheduler analyzes resource fit, recommends scaling when needed, and reports execution results.</p>
+        <form id="task-form" class="task-form">
+          <label>Task name<input name="name" value="Image processing task" maxlength="100" required></label>
+          <label>CPU requirement (cores)<input name="cpu_cores" type="number" min="0.1" max="256" step="0.1" value="1" required></label>
+          <label>Memory requirement (MB)<input name="memory_mb" type="number" min="1" max="1048576" value="512" required></label>
+          <label>Execution time (seconds)<input name="execution_time_seconds" type="number" min="0.01" max="5" step="0.01" value="0.5" required></label>
+          <label>Available CPU (cores)<input name="available_cpu_cores" type="number" min="0.1" max="4096" step="0.1" value="4" required></label>
+          <label>Available memory (MB)<input name="available_memory_mb" type="number" min="1" max="4194304" value="8192" required></label>
+          <button class="primary-btn" type="submit">Schedule and Run Task</button>
+        </form>
+        <pre id="workflowResult" aria-live="polite">Your scheduling and execution result will appear here.</pre>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js?v=20261009-taskform"></script>
+</body>
+</html>

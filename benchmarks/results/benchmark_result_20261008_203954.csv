@@ -1,0 +1,2 @@
+mode,profile,duration_seconds,total_requests,successful_requests,failed_requests,throughput_req_sec,avg_latency_ms,p50_latency_ms,p95_latency_ms,p99_latency_ms,sla_breach_count,sla_breach_percent,container_hours,timestamp
+Proposed Adaptive System,step_burst,15.0,20,0,20,1.33,4054.57,4058.22,4073.64,4073.64,20,100.0,0.0083,2026-10-08T15:09:54.168828+00:00

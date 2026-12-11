@@ -1,0 +1,17 @@
+START HERE
+
+1. Open this folder in VS Code.
+2. Read README.md.
+3. Complete Phase 1 first:
+   cd backend
+   python -m venv .venv
+   .venv\Scripts\activate
+   pip install -r requirements.txt
+   python app.py
+4. Then move to Docker/Nginx.
+5. Only after the previous phase works, start auto-scaling and JMeter.
+
+IMPORTANT:
+The starter Nginx configuration is intentionally single-backend for the
+first Docker phase. Before claiming full multi-container round-robin,
+implement/reload the dynamic Nginx upstream as described in the project plan.

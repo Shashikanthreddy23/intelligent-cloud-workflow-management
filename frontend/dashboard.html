@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Intelligent Cloud Workflow Control Panel</title>
+  <link rel="stylesheet" href="style.css?v=20261009-liveapi">
+  <!-- Modern Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <!-- Chart.js for real-time graphs -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body class="dark-theme">
+  <header class="navbar">
+    <div class="brand">
+      <span class="logo-icon">⚡</span>
+      <div>
+        <h1>Intelligent Cloud Workflow Management</h1>
+        <span class="subtitle">Closed-Loop Adaptive Scaling & Performance-Weighted Load Balancing</span>
+      </div>
+    </div>
+    <div class="header-actions">
+      <span class="badge" id="system-status-badge" aria-live="polite">CONNECTING</span>
+      <a class="btn btn-secondary" href="index.html">Workflow Portal</a>
+    </div>
+  </header>
+
+  <main class="dashboard-container">
+    <!-- Top Interactive Demo Control Panel -->
+    <section class="demo-controls-bar">
+      <div class="controls-title">
+        <h3>🎮 Demonstration Controls</h3>
+        <p>Trigger live workloads and evaluate closed-loop response</p>
+      </div>
+      <div class="button-group">
+        <button class="btn btn-success" id="btn-normal-load">▶ Run Normal Load</button>
+        <button class="btn btn-warning" id="btn-burst-load">🔥 Run Burst Load</button>
+        <button class="btn btn-outline" id="btn-sample-workflow">⚡ Run Sample Workflow</button>
+        <button class="btn btn-info" id="btn-refresh-metrics">🔄 Refresh Metrics</button>
+      </div>
+      <p class="action-feedback" id="action-feedback" aria-live="polite">Connecting to workflow service...</p>
+      <details class="backend-connection">
+        <summary>Connect live backend</summary>
+        <form id="backend-connect-form" class="backend-connect-form">
+          <label for="backend-url">Tunnel URL
+            <input id="backend-url" name="backend-url" type="url" placeholder="https://example.trycloudflare.com" required>
+          </label>
+          <label for="backend-key">Access key
+            <input id="backend-key" name="backend-key" type="password" placeholder="Required if your backend asks for it" autocomplete="off">
+          </label>
+          <button class="btn btn-info" type="submit">Connect</button>
+          <button class="btn btn-secondary" id="backend-disconnect" type="button">Use demo data</button>
+        </form>
+      </details>
+    </section>
+
+    <!-- KPI Metric Cards Grid -->
+    <section class="kpi-grid">
+      <div class="kpi-card highlight-card">
+        <div class="kpi-header">
+          <span>Active Containers</span>
+          <span class="kpi-icon">📦</span>
+        </div>
+        <div class="kpi-value" id="kpi-containers">1</div>
+        <div class="kpi-sub" id="kpi-containers-sub">Target: 1 Replicas</div>
+      </div>
+
+      <div class="kpi-card">
+        <div class="kpi-header">
+          <span>CPU Utilization</span>
+          <span class="kpi-icon">💻</span>
+        </div>
+        <div class="kpi-value" id="kpi-cpu">0.0%</div>
+        <div class="kpi-sub">Target: &lt; 70.0%</div>
+      </div>
+
+      <div class="kpi-card">
+        <div class="kpi-header">
+          <span>Memory Usage</span>
+          <span class="kpi-icon">📊</span>
+        </div>
+        <div class="kpi-value" id="kpi-memory">0.0%</div>
+        <div class="kpi-sub" id="kpi-memory-mb">0 MB</div>
+      </div>
+
+      <div class="kpi-card">
+        <div class="kpi-header">
+          <span>Throughput / Rate</span>
+          <span class="kpi-icon">🚀</span>
+        </div>
+        <div class="kpi-value" id="kpi-rate">0.00 /s</div>
+        <div class="kpi-sub">Req/sec</div>
+      </div>
+
+      <div class="kpi-card alert-card">
+        <div class="kpi-header">
+          <span>P95 Latency</span>
+          <span class="kpi-icon">⏱️</span>
+        </div>
+        <div class="kpi-value" id="kpi-p95">0.0 ms</div>
+        <div class="kpi-sub" id="kpi-p95-sub">Target: &lt; 200 ms</div>
+      </div>
+
+      <div class="kpi-card">
+        <div class="kpi-header">
+          <span>SLA Breach %</span>
+          <span class="kpi-icon">⚠️</span>
+        </div>
+        <div class="kpi-value" id="kpi-sla">0.0%</div>
+        <div class="kpi-sub">Threshold: &gt; 250 ms</div>
+      </div>
+
+      <div class="kpi-card">
+        <div class="kpi-header">
+          <span>Exponential Cooldown</span>
+          <span class="kpi-icon">🛡️</span>
+        </div>
+        <div class="kpi-value" id="kpi-cooldown">k = 0</div>
+        <div class="kpi-sub" id="kpi-cooldown-sub">Base: 15s (γ=1.5)</div>
+      </div>
+    </section>
+
+    <!-- Container Performance & Health Table -->
+    <section class="card-panel">
+      <div class="panel-header">
+        <h2>🐳 Active Container Telemetry & Weighted Nginx Load Balancing</h2>
+        <span class="tag">Dynamic Weight Formula: w<sub>i</sub> = max(1, ⌊w<sub>base</sub> · (L<sub>avg</sub> / L<sub>i</sub>) · (1 - E<sub>i</sub>)⌋)</span>
+      </div>
+      <div class="table-wrapper">
+        <table class="data-table" id="container-table">
+          <thead>
+            <tr>
+              <th>Container Name</th>
+              <th>IP Address</th>
+              <th>Health Status</th>
+              <th>Avg Latency</th>
+              <th>Error Rate</th>
+              <th>Requests Served</th>
+              <th>Nginx Routing Weight</th>
+            </tr>
+          </thead>
+          <tbody id="container-table-body">
+            <tr><td colspan="7" class="loading">Loading container telemetry...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Real-time Metric Charts -->
+    <section class="charts-grid">
+      <div class="chart-card">
+        <h3>P95 Response Latency (ms)</h3>
+        <canvas id="chart-latency"></canvas>
+      </div>
+      <div class="chart-card">
+        <h3>CPU Utilization (%)</h3>
+        <canvas id="chart-cpu"></canvas>
+      </div>
+      <div class="chart-card">
+        <h3>Replica Count & Target</h3>
+        <canvas id="chart-replicas"></canvas>
+      </div>
+      <div class="chart-card">
+        <h3>SLA Breach Rate (%)</h3>
+        <canvas id="chart-sla"></canvas>
+      </div>
+    </section>
+
+    <!-- Two-column bottom section: Scaling Timeline & Reference vs Live -->
+    <section class="dual-panel">
+      <!-- Scaling Event Audit Timeline -->
+      <div class="card-panel flex-1">
+        <div class="panel-header">
+          <h2>📜 Scaling Event Audit Log</h2>
+        </div>
+        <div class="timeline-wrapper" id="scaling-timeline">
+          <div class="timeline-empty">No scaling events recorded yet</div>
+        </div>
+      </div>
+
+      <!-- Paper Reference vs Live Benchmark Card -->
+      <div class="card-panel flex-1">
+        <div class="panel-header">
+          <h2>🔬 Research Paper Benchmarks vs Live Local Engine</h2>
+        </div>
+        <div class="benchmark-comparison">
+          <div class="benchmark-col">
+            <h4>IEEE Paper Reference Results</h4>
+            <ul class="benchmark-list">
+              <li><span>P95 Latency:</span> <strong>185 ms</strong></li>
+              <li><span>Throughput:</span> <strong>492 req/s</strong></li>
+              <li><span>SLA Breach Rate:</span> <strong>0.6%</strong></li>
+              <li><span>Normalized Cost Index:</span> <strong>1.62</strong></li>
+            </ul>
+            <p class="reference-note">Published values reported in target research paper experiments.</p>
+          </div>
+          <div class="benchmark-col live-col">
+            <h4>Live Local Engine Metrics</h4>
+            <ul class="benchmark-list">
+              <li><span>Live P95 Latency:</span> <strong id="live-p95">0.0 ms</strong></li>
+              <li><span>Live Throughput:</span> <strong id="live-throughput">0.00 /s</strong></li>
+              <li><span>Live SLA Breach %:</span> <strong id="live-sla">0.0%</strong></li>
+              <li><span>Active Mode:</span> <strong>P95 + CPU Dual Metric</strong></li>
+            </ul>
+            <p class="reference-note">Real-time measured values from local test execution.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js?v=20261009-liveapi"></script>
+</body>
+</html>

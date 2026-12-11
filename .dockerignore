@@ -1,0 +1,15 @@
+.git
+.pytest_cache
+**/__pycache__
+**/*.py[cod]
+**/.venv
+**/venv
+backend/data/**
+benchmarks/results/**
+tests
+docs
+jmeter
+docker-compose.yml
+*.db
+*.sqlite*
+cloud-api-key.txt

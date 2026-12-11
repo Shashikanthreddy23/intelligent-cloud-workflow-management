@@ -1,0 +1,13 @@
+.gcloudignore
+.git
+.pytest_cache
+**/__pycache__
+**/*.py[cod]
+**/.venv
+**/venv
+backend/data/**
+benchmarks/results/**
+tests/
+docs/
+jmeter/
+cloud-api-key.txt

@@ -1,0 +1,19 @@
+[
+  {
+    "mode": "Proposed Adaptive System",
+    "profile": "step_burst",
+    "duration_seconds": 15.0,
+    "total_requests": 20,
+    "successful_requests": 0,
+    "failed_requests": 20,
+    "throughput_req_sec": 1.33,
+    "avg_latency_ms": 4054.57,
+    "p50_latency_ms": 4058.22,
+    "p95_latency_ms": 4073.64,
+    "p99_latency_ms": 4073.64,
+    "sla_breach_count": 20,
+    "sla_breach_percent": 100.0,
+    "container_hours": 0.0083,
+    "timestamp": "2026-10-08T15:09:54.168828+00:00"
+  }
+]
